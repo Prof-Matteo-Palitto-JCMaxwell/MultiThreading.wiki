@@ -1,13 +1,13 @@
 Welcome to the MultiThreading wiki!
 ## Thread
-Letteralmente vuol dire filo, ma in particolare nell'immaginario comune e' parte di un fascio di fili intrecciati per fare un cordone unico.
+Letteralmente THREAD vuol dire filo, ma in particolare nell'immaginario comune e' parte di un fascio di fili intrecciati per fare un cordone unico.
 ![THREADs PIC](https://github.com/Prof-Matteo-Palitto-JCMaxwell/MultiThreading/blob/master/RopeThreds.png)
-In informatica THREAD e' un flusso di dati parte di un fascio di flussi che costituiscono un unico programma.
+In informatica THREAD e' un flusso di dati parte di un fascio di flussi che lavorano insieme (contemporaneamente) e costituiscono un unico programma.
 
 ## Esercizio 1 
-Partendo dal programma che trovate nel file Multithread.java che avvia 2 threads una chiamata TIC e una TAC
+Partendo dal programma che trovate nel file Multithread.java che avvia 2 threads uno chiamato TIC e l'altro TAC:
 1. Aggiungere un thread chiamato TOE
-2. Aspettare che tutte le 3 threads terminano e quindi stampare sullo schermo il punteggio finale (suggerimento: usate tic.join(); tac.join(); toe.join()) 
+2. Aspettare che tutti i 3 threads terminino e quindi stampare sullo schermo il punteggio finale (suggerimento: usate tic.join(); tac.join(); toe.join()) 
 
 NOTA: per il secondo punto dovete fare una ricerca su join()
 
