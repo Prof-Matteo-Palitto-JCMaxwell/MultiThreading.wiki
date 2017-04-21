@@ -4,7 +4,6 @@ Implementa 2 threads che contano da 10 a 1.
 Vuole mettere in evidenza come i due threads vengano eseguiti contemporaneamente.
 
 ```
-
 Main Thread iniziata...
 <TIC> TIC: 10  <-- inizio thread TIC
 <TIC> TIC: 9
@@ -62,7 +61,10 @@ Ci sono vari (troppi) metodi per creare un THREAD in Java, questo e' il mio pref
 * +1 si puo estendere da un altra classe
 * +1 si possono passare parametri (usando il Costruttore)
 * +1 si puo' controllare quando un THREAD inizia indipendentemente da quando e' stato creato
-
+Usando questo metodo si implementa l'interfaccia **Runnable**
+```
+class TicTac implements Runnable {
+```
 Lo studente interessato puo' ricercarsi gli altri modi per creare un thread in Java.
 
 #### Variabili
@@ -70,11 +72,9 @@ Ricordarsi che le variabili dichiarate STATIC sono variabili di CLASSE e sono co
 
 Tutte le altre variabili appartengono al propio thread e non sono condivisi con gli altri threads
 ```
-    // contatore essendo "static" diventa comune a tutte le "Threads" (solo una variabile comune a tutti gli oggetti TicTac)
-    private static int contatore = 0;
     // non essesndo "static" c'e' una copia delle seguenti variabili per ogni THREAD 
-    private int id;
     private String t;
+    private String msg;
 ```
 
 cosa succede se la variabile "msg" la trasformiamo in Variabile di CLASSE usando STATIC?
@@ -95,4 +95,26 @@ THREAD 2 e' stata interrotta! bye bye...
 <TIC> TIC: 3
 <TIC> TIC: 2
 <TIC> TIC: 1
+```
+#### Costruttore
+```
+    // Costruttore, possiamo usare il costruttore per passare dei parametri al THREAD
+    public TicTac (String s) {
+        this.t = s;
+    }
+```
+#### Il metodo "run()"
+E' il metodo che costituisce il thread (e' il metodo che viene eseguito quando il thread viene avviato)
+
+#### Istruzioni bloccanti
+i threads possono essere interrotti quando stanno eseguendo delle istruzioni "bloccanti" come lo sleep
+
+nel caso il thread viene interrotto, si deve intercettare l'eccezione di tipo "InterruptedExeption" per concludere il thread in modo "pulito"
+```
+            try {
+                TimeUnit.MILLISECONDS.sleep(400);
+            } catch (InterruptedException e) {
+                System.out.println("THREAD " + t + " e' stata interrotta! bye bye...");
+                return; //me ne vado = termino il THREAD
+            }
 ```
