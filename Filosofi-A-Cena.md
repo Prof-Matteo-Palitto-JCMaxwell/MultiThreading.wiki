@@ -35,19 +35,105 @@ Sostituisco la variabile STATIC che memorizza l'ultimo THREAD che scrive sullo s
 In questo caso la risorsa condivisa e' lo schermo, perche' vorremmo che il punteggio fosse incrementato quando TOE viene scritto sullo schermo subito dopo TAC.
 
 Qunindi possiamo creare una CLASSE MONITOR chiamata "Schermi" in cui c'e' una variabile che memorizza l'ultimo thread che ha scritto sullo schermo.
+
+NOTA: il metodo CRITICO "scrivi" quando chiamato da un THREAD non puo' essere interrotto per la presenza della parola SYNCHRONIZED
 ```
-Class Schermi {
+// Classe per l'oggetto MONITOR
+class Schermi {
 
-  string ultimoTHREAD = ""; // ultimo thread che ha scritto sullo schermo
+  String ultimoTHREAD = ""; // ultimo thread che ha scritto sullo schermo
+  int punteggio = 0;        // anche punteggio viene condiviso dai threads
 
-  public synchronized string ultimoThread() {  // fornisce il valore della variabile condivisa
-    return this.ultimoTHREAD;
+  public int punteggio() {  // fornisce il punteggio
+    return this.punteggio;
   }
 
-  public synchronized void scrivi(string thread, string msg) {
+  public synchronized void scrivi(String thread, String msg) {
+    int casuale=100+(int)(Math.random()*300); //numero casuale tra 100 e 300
+    // msg += ": " + casuale + " :";
+
+    if( thread.equals("TOE") && ultimoTHREAD.equals("TAC")) {
+        punteggio++;
+        msg += "  <----------------";
+    }
+
+    try {
+        TimeUnit.MILLISECONDS.sleep(casuale); //casuale ora diventa un numero rappresentante il tempo il MILLISECONDI
+    } catch (InterruptedException e) {} //Richiamo eccezione    this.ultimoTHREAD = thread;
+
     System.out.println(msg);
-    this.ultimoTHREAD = thread;
+    ultimoTHREAD = thread;
   }
-
 }
+```
+
+L'output del programma "TicTacToe"
+```
+Main Thread iniziata...
+<TAC> TAC: 10
+<TIC> TIC: 10
+<TOE> TOE: 10
+<TAC> TAC: 9
+<TOE> TOE: 9  <----------------
+<TIC> TIC: 9
+<TOE> TOE: 8
+<TAC> TAC: 8
+<TIC> TIC: 8
+<TAC> TAC: 7
+<TOE> TOE: 7  <----------------
+<TIC> TIC: 7
+<TIC> TIC: 6
+<TAC> TAC: 6
+<TOE> TOE: 6  <----------------
+<TOE> TOE: 5
+<TIC> TIC: 5
+<TAC> TAC: 5
+<TAC> TAC: 4
+<TIC> TIC: 4
+<TOE> TOE: 4
+<TAC> TAC: 3
+<TOE> TOE: 3  <----------------
+<TIC> TIC: 3
+<TAC> TAC: 2
+<TOE> TOE: 2  <----------------
+<TIC> TIC: 2
+<TAC> TAC: 1
+<TOE> TOE: 1  <----------------
+Main THREAD terminata. Punteggio: 6
+<TIC> TIC: 1
+```
+output del programma TicTacToe senza la parola chiave SYNCHRONIZED
+```
+Main Thread iniziata...
+<TAC> TAC: 10: 206 :
+<TIC> TIC: 10: 329 :
+<TOE> TOE: 10: 345 :
+<TAC> TAC: 9: 192 :
+<TIC> TIC: 9: 242 :
+<TOE> TOE: 9: 265 :
+<TOE> TOE: 8: 170 :
+<TAC> TAC: 8: 370 :
+<TIC> TIC: 8: 235 :
+<TAC> TAC: 7: 160 :
+<TIC> TIC: 7: 136 :
+<TOE> TOE: 7: 388 :
+<TAC> TAC: 6: 244 :
+<TIC> TIC: 6: 329 :
+<TOE> TOE: 6: 210 :
+<TIC> TIC: 5: 104 :
+<TAC> TAC: 5: 350 :
+<TOE> TOE: 5: 187 :
+<TIC> TIC: 4: 308 :
+<TAC> TAC: 4: 353 :
+<TOE> TOE: 4: 388 :
+<TIC> TIC: 3: 170 :
+<TOE> TOE: 3: 174 :
+<TAC> TAC: 3: 244 :
+<TIC> TIC: 2: 317 :
+<TOE> TOE: 2: 118 :  <----------------
+<TAC> TAC: 2: 330 :
+<TIC> TIC: 1: 166 :
+<TOE> TOE: 1: 352 :  <----------------
+Main THREAD terminata. Punteggio: 2
+<TAC> TAC: 1: 329 :
 ```
