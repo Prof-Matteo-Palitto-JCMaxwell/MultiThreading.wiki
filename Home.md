@@ -16,6 +16,10 @@ Modificare la classe TicTac e chiamarla TicTacToe e inoltre
 * nel caso in cui TOE capiti subito dopo TAC incrementi il punteggio
 
 ## Esercizio 2
+Dopo aver preso visione della teoria sui MONITOR esposta nella pagina [Condivisione Risorse tra Threads](https://github.com/Prof-Matteo-Palitto-JCMaxwell/MultiThreading/wiki/Condivisione-Risorse-tra-threads)
+Modificate il vostro Esercizio 1 usando un MONITOR invece delle variabili STATIC.
+
+## Esercizio 3
 Partendo dal programma che trovate nel file FilosofiACena.java che simula il problema dei Filosofi A Cena
 
 Fate le modifiche opportune per aggiungere la seguente modifica al problema:
