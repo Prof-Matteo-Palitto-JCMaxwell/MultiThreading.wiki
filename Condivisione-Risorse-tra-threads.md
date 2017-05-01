@@ -137,3 +137,4 @@ Main Thread iniziata...
 Main THREAD terminata. Punteggio: 2
 <TAC> TAC: 1: 329 :
 ```
+Come potete notare rimuovendo la parola SYNCHRONIZED il programma non funziona piu'.
